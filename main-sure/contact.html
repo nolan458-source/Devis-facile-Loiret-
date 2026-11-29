@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Main Sûre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Demandez une visite gratuite pour un débarras, un nettoyage ou un petit entretien à Orléans et dans le Loiret.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><span class="brand-tag" aria-hidden="true"></span><span>Main Sûre<small>Logements des personnes protégées · Orléans &amp; Loiret</small></span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="mandataires.html">Mandataires & tuteurs</a><a href="a-propos.html">Qui sommes-nous</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</div>
+</header>
+<main>
+
+<section class="page-hero"><div class="wrap"><p class="eyebrow" style="color:var(--on-pine);opacity:.75">Contact</p><h1 style="margin-top:.5rem">Demander une visite</h1><p class="lead">Réponse sous 24 heures ouvrées. La visite et le devis sont gratuits.</p></div></section>
+
+<section class="band">
+<div class="wrap grid-2">
+<form class="form" id="demande" action="https://formsubmit.co/VOTRE-ALIAS-FORMSUBMIT" method="POST">
+<input type="hidden" name="_subject" value="Nouvelle demande de visite">
+<input type="hidden" name="_captcha" value="true">
+<div class="row">
+<label for="nom">Nom<input id="nom" name="nom" type="text" autocomplete="name" required></label>
+<label for="tel">Téléphone<input id="tel" name="telephone" type="tel" autocomplete="tel" required></label>
+</div>
+<label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email"></label>
+<label for="role">Vous êtes
+<select id="role" name="role"><option>Mandataire judiciaire (service ou individuel)</option><option>Tuteur ou curateur familial</option><option>Notaire</option><option>Agence immobilière</option><option>Autre</option></select></label>
+<div class="row">
+<label for="besoin">Besoin
+<select id="besoin" name="besoin"><option>Débarras et vidage</option><option>Nettoyage avant vente</option><option>Débarras puis nettoyage</option><option>Petit entretien</option><option>Visite de contrôle</option></select></label>
+<label for="commune">Commune du logement<input id="commune" name="commune" type="text"></label>
+</div>
+<label for="message">Précisions <span class="hint">Surface, étage, état, échéance. N'indiquez pas le nom de la personne protégée.</span><textarea id="message" name="message"></textarea></label>
+<button class="btn" type="submit">Envoyer la demande</button>
+<p class="form-msg" id="form-msg" hidden></p>
+<p class="hint">Vos coordonnées servent uniquement à répondre à votre demande. Voir la <a href="mentions-legales.html#confidentialite">politique de confidentialité</a>.</p>
+</form>
+<div class="contact-card">
+<p class="eyebrow">Par téléphone</p>
+<p class="big-phone"><a href="tel:+33782415970" style="text-decoration:none">07 82 41 59 70</a></p>
+<p>Du lundi au vendredi, 8 h - 18 h 30. En intervention, nous rappelons dans la journée.</p>
+<div class="note"><p class="eyebrow">Pour un premier contact</p><p>Indiquez la commune, le type de logement et l'échéance (vente, fin de bail, entrée en établissement). Nous fixons la visite au premier appel.</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="stack">
+<strong style="font-family:var(--font-display);font-size:1.15rem">Main Sûre</strong>
+<p>Débarras, remise en propreté et petit entretien des logements de majeurs protégés, pour les mandataires judiciaires, les tuteurs familiaux et les notaires d'Orléans et du Loiret.</p>
+<p class="mono">Tél. 07 82 41 59 70</p>
+</div>
+<div><ul><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="mandataires.html">Mandataires & tuteurs</a></li><li><a href="a-propos.html">Qui sommes-nous</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li></ul></div>
+</div>
+</footer>
+<script>
+(function(){
+  var f=document.getElementById('demande');if(!f)return;
+  f.addEventListener('submit',function(e){
+    if(f.getAttribute('action').indexOf('VOTRE')!==-1){
+      e.preventDefault();
+      var m=document.getElementById('form-msg');m.hidden=false;
+      m.textContent="Formulaire pas encore relié à une adresse e-mail. En attendant, appelez le 07 82 41 59 70.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
